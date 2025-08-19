@@ -1,0 +1,28 @@
+<form (ngSubmit)="onSubmit()">
+  <label>
+    Produto:
+    <input type="text" [(ngModel)]="produto" name="produto" required>
+  </label>
+  <br>
+  <label>
+    Quantidade:
+    <input type="number" [(ngModel)]="quantidade" name="quantidade" required>
+  </label>
+  <br>
+  <label>
+    Valor:
+    <input type="number" [(ngModel)]="valor" name="valor" step="0.01" required>
+  </label>
+  <br>
+  <button type="submit">Salvar</button>
+</form>
+
+
+<hr>
+
+<h3>Pedidos validados</h3>
+<ul>
+  <li *ngFor="let pedido of pedidos">
+    {{ pedido.produto }} - {{ pedido.quantidade }} x R$ {{ pedido.valor | number: '1.2-2' }}
+  </li>
+</ul>
